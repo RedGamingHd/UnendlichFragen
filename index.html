@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UnendlichFragen Zentrale</title>
+<meta name="claude:search" content="Steuerzentrale für einen Wissenskanal auf YouTube, Instagram und TikTok im Kreidetafel-Look. Zeigt den Veröffentlichungskalender mit Filtern, Kennzahlen und Monetarisierungs-Fortschritt, den Wochenablauf, automatische Abläufe, Videobibliothek, Themenpool und eine abhakbare Upload-Checkliste. Ähnlich einem Content-Kalender oder Redaktionsplan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b2130;--bg2:#222a3c;--card:#262f44;--ink:#f2eee4;--mute:#a7adbb;--y:#ffd166;--c:#ef636f;--t:#06d6a0;--b:#4cc9f0;--line:#3a4460}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caveat,"Patrick Hand",cursive;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,4vw,46px);color:var(--y);margin-bottom:6px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);margin:0 0 22px;max-width:68ch}
+a{color:var(--b)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#151a26f2;border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav .in{display:flex;gap:6px;align-items:center}
+nav b{font-family:Caveat,cursive;font-size:26px;color:var(--y);margin-right:10px;flex:none}
+nav .scroll{display:flex;gap:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:700}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="in"><b>∞ UnendlichFragen</b><div class="scroll">
+<a href="#kalender">Kalender</a><a href="#zahlen">Zahlen</a><a href="#ablauf">Ablauf</a><a href="#auto">Automatik</a><a href="#videos">Videos</a><a href="#themen">Themen</a><a href="#check">Checkliste</a><a href="#links">Konten</a>
+</div></div></nav>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 0%,#2a3450 0%,var(--bg) 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,6vw,72px);color:var(--ink)}
+.hero h1 span{display:block;color:var(--y)}
+.next{margin-top:22px;background:var(--card);border-radius:14px;padding:18px 20px}
+.next small{color:var(--mute);font-size:13px}
+.next p{margin:4px 0 0;font-family:"Patrick Hand",cursive;font-size:24px;line-height:1.25}
+.next .when{color:var(--t)}
+.board{background:#12271f;background:linear-gradient(160deg,#17312a,#10211c);border:10px solid #6b4a2e;border-radius:12px;box-shadow:inset 0 0 40px #0008,0 18px 40px #0006;padding:18px 18px 10px;font-family:"Patrick Hand",cursive}
+.board h3{font-size:32px;color:#f2eee4;margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+@media(max-width:560px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{border-top:2px dashed #f2eee455;padding-top:6px;min-height:120px}
+@media(max-width:560px){.day{min-height:0}}
+.day .d{font-size:17px;color:#f2eee4cc}
+.day.today .d{color:var(--y)}
+.pill{display:block;font-size:15px;line-height:1.2;margin:5px 0;padding:3px 6px;border-radius:6px;color:#10211c}
+.p-yt{background:#ef636f}.p-ig{background:#ffd166}.p-tt{background:#4cc9f0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:16px;color:#f2eee4cc;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<header class="band hero"><div class="in hgrid">
+<div>
+<h1>Kanal-Zentrale <span>UnendlichFragen</span></h1>
+<p class="lead" style="margin-top:14px">Alles an einem Ort: was wann online geht, wie die Zahlen stehen und was als Nächstes zu tun ist.</p>
+<div class="next"><small>Als Nächstes geht online</small><p id="nextItem">–</p></div>
+<div class="next"><small>Dein nächster Schritt</small><p id="nextStep">Montag kommt das neue Skript – aufnehmen und die MP3 im Haupt-Chat schicken.</p></div>
+</div>
+<div class="board">
+<h3>Diese Woche</h3>
+<div class="days" id="week"></div>
+<div class="legend"><span><i class="p-yt"></i>YouTube</span><span><i class="p-ig"></i>Instagram</span><span><i class="p-tt"></i>TikTok</span></div>
+</div>
+</div></header>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--y);color:#1b2130;border-color:var(--y)}
+.filters button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.tag{font-size:13px;font-weight:800;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.st-live{background:#06d6a033;color:var(--t)}.st-plan{background:#ffd16626;color:var(--y)}
+.pl{font-weight:800}.pl.yt{color:var(--c)}.pl.ig{color:var(--y)}.pl.tt{color:var(--b)}
+tr.past td{opacity:.6}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+</style>
+<section class="band" id="kalender" style="background:var(--bg2)"><div class="in">
+<h2>Veröffentlichungskalender</h2>
+<p class="lead">Alle eingeplanten Uploads bis Mitte Januar. Vergangene sind ausgegraut.</p>
+<div class="filters" role="group" aria-label="Plattform filtern">
+<button id="f-all" data-f="all" aria-pressed="true">Alle</button>
+<button id="f-yt" data-f="yt" aria-pressed="false">YouTube</button>
+<button id="f-ig" data-f="ig" aria-pressed="false">Instagram</button>
+<button id="f-tt" data-f="tt" aria-pressed="false">TikTok</button>
+<button id="f-up" data-f="up" aria-pressed="false">Nur kommende</button>
+</div>
+<table class="stack"><thead><tr><th>Datum</th><th>Plattform</th><th>Inhalt</th><th>Status</th></tr></thead><tbody id="cal"></tbody></table>
+</div></section>
+
+<style>
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:var(--card);border-radius:14px;padding:16px}
+.k b{display:block;font:700 clamp(36px,4vw,48px)/1 Caveat,cursive;color:var(--ink)}
+.k span{font-size:14px;color:var(--mute)}
+.k.hi b{color:var(--t)}
+.mon{margin-top:26px;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .tr{grid-column:1/-1}}
+.tr{height:14px;background:#ffffff14;border-radius:7px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--y);border-radius:7px;min-width:4px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="band" id="zahlen"><div class="in">
+<h2>Shorts tragen den Kanal – Abos sind das Nadelöhr</h2>
+<p class="lead">Stand 14. Dezember, YouTube Studio, letzte 28 Tage.</p>
+<div class="kgrid">
+<div class="k"><b>2.523</b><span>Aufrufe (28 Tage)</span></div>
+<div class="k hi"><b>77 %</b><span>Wiedergabedauer „1 Jahr am Schwarzen Loch“</span></div>
+<div class="k"><b>94 %</b><span>der Aufrufe aus dem Shorts-Feed</span></div>
+<div class="k"><b>2</b><span>Abonnenten insgesamt</span></div>
+</div>
+<h3 style="font-size:30px;margin-top:30px">Weg zur Monetarisierung</h3>
+<div class="mon" id="mon"></div>
+<p class="note">Wiedergabezeit zählt nur für lange, öffentliche Videos; YouTube aktualisiert diese Übersicht nur alle paar Tage (letzter Stand 9. Dezember). Der Montags-Bericht liefert neue Zahlen per Push.</p>
+<h3 style="font-size:30px;margin-top:30px">Top-Inhalte</h3>
+<div class="mon" id="top"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{background:var(--card);border-radius:14px;padding:16px;position:relative}
+.step .who{font-size:13px;font-weight:800;padding:2px 8px;border-radius:10px}
+.who.me{background:#4cc9f033;color:var(--b)}.who.you{background:#ef636f33;color:var(--c)}
+.step h3{font-size:26px;margin:10px 0 6px}
+.step p{margin:0;font-size:15px;color:var(--mute)}
+</style>
+<section class="band" id="ablauf" style="background:var(--bg2)"><div class="in">
+<h2>So läuft jede Woche</h2>
+<p class="lead">Drei Schritte brauchen dich – zusammen etwa 15 Minuten. Den Rest erledige ich.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.auto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.auto{grid-template-columns:minmax(0,1fr)}}
+.a{background:var(--card);border-radius:14px;padding:18px}
+.a .t{font:700 30px/1 Caveat,cursive;color:var(--t)}
+.a h3{font-family:"Nunito Sans",sans-serif;font-size:18px;font-weight:800;margin:8px 0 4px}
+.a p{margin:0;font-size:15px;color:var(--mute)}
+.a ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}
+</style>
+<section class="band" id="auto"><div class="in">
+<h2>Läuft automatisch</h2>
+<p class="lead">Diese Abläufe starten von selbst und melden sich per Push. Veröffentlicht wird nie ohne dein „Ja“.</p>
+<div class="auto">
+<div class="a"><div class="t">täglich 8:31</div><h3>Upload-Check</h3><p>Was heute auf YouTube, Instagram und TikTok online geht, mit To-dos und Fehlermeldungen. An Tagen ohne Uploads kommt nichts.</p></div>
+<div class="a"><div class="t">Montag 9:31</div><h3>Wochenbericht und neues Skript</h3><p>Zahlen aller Plattformen, Learnings, nächstes Thema samt fertigem Skript, Titeln, Thumbnail-Text und Short-Ideen als Dokument.</p></div>
+<div class="a"><div class="t">Dienstag 16:30</div><h3>Shorts verknüpfen</h3><p>Erinnerung nach jedem langen Video, das passende Short zu verknüpfen.</p><ul><li>22.12. Schwarzes Loch</li><li>29.12. Fermi-Paradoxon</li><li>5.1. Mond</li><li>12.1. Ziegenproblem</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.v{background:var(--card);border-radius:14px;padding:16px;border-top:4px solid var(--line)}
+.v.live{border-top-color:var(--t)}.v.plan{border-top-color:var(--y)}
+.v .n{font:700 22px/1 Caveat,cursive;color:var(--mute)}
+.v h3{font-family:"Nunito Sans",sans-serif;font-size:17px;font-weight:800;margin:6px 0}
+.v p{margin:0;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="videos" style="background:var(--bg2)"><div class="in">
+<h2>Videobibliothek</h2>
+<p class="lead">Sieben Folgen fertig – Puffer bis Mitte Januar.</p>
+<div class="vgrid" id="vids"></div>
+</div></section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.topic b{font-weight:800}
+.topic small{display:block;color:var(--mute);font-size:14px}
+.fit{font-size:13px;font-weight:800;padding:2px 8px;border-radius:10px;align-self:start;white-space:nowrap}
+.fit.h{background:#06d6a033;color:var(--t)}.fit.m{background:#ffd16626;color:var(--y)}
+.learn{background:var(--card);border-radius:14px;padding:18px}
+.learn li{margin:6px 0}
+</style>
+<section class="band" id="themen"><div class="in tgrid">
+<div><h2>Themenpool</h2><p class="lead">Der Montags-Lauf wählt daraus anhand der Zahlen.</p><div id="topics"></div></div>
+<div><h2>Was wir gelernt haben</h2>
+<div class="learn"><ul>
+<li><b>Mathe-Paradoxa und überraschende Physik-Behauptungen</b> laufen am besten – „1 Jahr am Schwarzen Loch“ hält 77 % der Zuschauer.</li>
+<li><b>Der Titel muss stimmen:</b> „1 Jahr im All“ lockte Spott-Kommentare, „am Schwarzen Loch“ ist korrekt und genauso stark.</li>
+<li><b>Neuer Short-Stil schlägt alten:</b> gesprochener Hook plus Abo-Aufruf (Hotel 2: 730 Aufrufe) gegenüber reinem Text-Hook (64 Aufrufe).</li>
+<li><b>Abos fehlen:</b> Abo-Hinweis zusätzlich nach einem Drittel einblenden und als Serie („Paradox #1…“) denken.</li>
+<li><b>Lange Videos länger machen</b> (5–8 Minuten) – nur deren Wiedergabezeit zählt für die 3.000 Stunden.</li>
+<li><b>Trolle:</b> einmal sachlich antworten, dann stehen lassen oder „Nutzer im Kanal ausblenden“.</li>
+</ul></div></div>
+</div></section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cl{background:var(--card);border-radius:14px;padding:18px}
+.cl h3{font-family:"Nunito Sans",sans-serif;font-size:18px;font-weight:800;margin-bottom:6px}
+.cl label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer;font-size:15px}
+.cl input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--t)}
+.cl input:checked+span{text-decoration:line-through;color:var(--mute)}
+.reset{margin-top:14px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+</style>
+<section class="band" id="check" style="background:var(--bg2)"><div class="in">
+<h2>Upload-Checkliste</h2>
+<p class="lead">Zum Abhaken bei jedem neuen Video. Bleibt in diesem Browser gespeichert.</p>
+<div class="cgrid" id="cls"></div>
+<button class="reset" id="reset" type="button">Alle Haken zurücksetzen</button>
+</div></section>
+
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.lk{background:var(--card);border-radius:14px;padding:18px;border-left:5px solid var(--c)}
+.lk.ig{border-left-color:var(--y)}.lk.tt{border-left-color:var(--b)}
+.lk h3{font-size:32px}
+.lk p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="links"><div class="in">
+<h2>Konten</h2>
+<div class="lgrid">
+<div class="lk"><h3>YouTube</h3><p><a href="https://www.youtube.com/@unendlichfragen">@unendlichfragen</a></p><p>Lange Videos Dienstag 16:00, Shorts um 17:00. Kategorie Bildung, Untertitel hochladen, Shorts verknüpfen.</p><p><a href="https://studio.youtube.com">YouTube Studio öffnen</a></p></div>
+<div class="lk ig"><h3>Instagram</h3><p><a href="https://www.instagram.com/unendlichfragen/">@unendlichfragen</a></p><p>Reels täglich 18:00 über vidIQ. Highlights: Mathe, Physik, Weltall, Rätsel.</p></div>
+<div class="lk tt"><h3>TikTok</h3><p>UnendlichFragen</p><p>Täglich 19:00 über vidIQ, öffentlich, mit KI-Label. Nach 19:00 prüfen, ob das Video nicht im Posteingang hängt.</p></div>
+</div>
+</div></section>
+<footer>Kanal-Zentrale UnendlichFragen · Stand 16. Dezember 2026 · wird bei neuen Uploads aktualisiert</footer>
+
+<script>
+{
+const C=[
+["2026-12-10T17:00","yt","Short: Das Hotel, das nie voll ist","https://www.youtube.com/watch?v=FSx5T6vfvfA"],
+["2026-12-11T17:00","yt","Short: Wer unten wohnt, altert langsamer",""],
+["2026-12-13T17:00","yt","Short: 1 Jahr am Schwarzen Loch = 50 Jahre auf der Erde","https://www.youtube.com/watch?v=txzYswEMgLI"],
+["2026-12-15T16:00","yt","Video: Leben wir in einer Simulation?",""],
+["2026-12-15T18:00","ig","Reel: Hilberts Hotel",""],
+["2026-12-15T19:00","tt","Hilberts Hotel",""],
+["2026-12-16T17:00","yt","Short: Simulation",""],
+["2026-12-16T18:00","ig","Reel: 1 Jahr am Schwarzen Loch",""],
+["2026-12-16T19:00","tt","1 Jahr am Schwarzen Loch",""],
+["2026-12-17T17:00","yt","Short: Simulation 2","https://www.youtube.com/watch?v=ViHqZJxdrvY"],
+["2026-12-17T18:00","ig","Reel: Simulation",""],
+["2026-12-17T19:00","tt","Simulation",""],
+["2026-12-18T18:00","ig","Reel: Ziegenproblem 1",""],
+["2026-12-18T19:00","tt","Ziegenproblem 1",""],
+["2026-12-19T18:00","ig","Reel: Ziegenproblem 2",""],
+["2026-12-19T19:00","tt","Ziegenproblem 2",""],
+["2026-12-22T16:00","yt","Video: Was passiert, wenn du in ein Schwarzes Loch fällst?",""],
+["2026-12-23T17:00","yt","Short: Schwarzes Loch",""],
+["2026-12-29T16:00","yt","Video: Wo sind alle Außerirdischen? (Fermi)",""],
+["2026-12-30T17:00","yt","Short: Wo sind alle Aliens?",""],
+["2027-01-05T16:00","yt","Video: Was, wenn der Mond verschwindet?",""],
+["2027-01-06T17:00","yt","Short: Der Mond haut ab",""],
+["2027-01-12T16:00","yt","Video: Das Ziegenproblem","https://www.youtube.com/watch?v=wd1sUuuAeDw"],
+["2027-01-13T17:00","yt","Short: Bleiben oder wechseln?","https://www.youtube.com/watch?v=of4Eh39r4hA"],
+["2027-01-16T17:00","yt","Short: 10.000 Leute sagten „falsch“","https://www.youtube.com/watch?v=j_5PFm4VVY4"]
+].map(([d,p,t,u])=>({d:new Date(d),p,t,u}));
+const PN={yt:"YouTube",ig:"Instagram",tt:"TikTok"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date();
+const fd=d=>d.toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"short"});
+const ft=d=>d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+
+const nx=C.find(x=>x.d>now);
+document.getElementById("nextItem").innerHTML=nx?`${esc(nx.t)} <span class="when">· ${PN[nx.p]}, ${fd(nx.d)} ${ft(nx.d)}</span>`:"Nichts mehr eingeplant – Zeit für neue Videos.";
+
+const w=document.getElementById("week");const s0=day0(now);
+w.innerHTML=Array.from({length:7},(_,i)=>{const d=new Date(s0);d.setDate(d.getDate()+i);
+const it=C.filter(x=>day0(x.d).getTime()===d.getTime());
+return `<div class="day${i===0?" today":""}"><div class="d">${i===0?"Heute":fd(d)}</div>${it.map(x=>`<span class="pill p-${x.p}">${ft(x.d)} ${esc(x.t.replace(/^(Short|Reel|Video): /,""))}</span>`).join("")}</div>`}).join("");
+
+let f="all";
+const cal=document.getElementById("cal");
+const draw=()=>{cal.innerHTML=C.filter(x=>f==="all"||(f==="up"?x.d>now:x.p===f)).map(x=>{const past=x.d<now;
+return `<tr class="${past?"past":""}"><td>${fd(x.d)}, ${ft(x.d)}</td><td class="pl ${x.p}">${PN[x.p]}</td><td>${x.u?`<a href="${esc(x.u)}">${esc(x.t)}</a>`:esc(x.t)}</td><td><span class="tag ${past?"st-live":"st-plan"}">${past?"online":"geplant"}</span></td></tr>`}).join("")};
+draw();
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{f=b.dataset.f;document.querySelectorAll(".filters button").forEach(o=>o.setAttribute("aria-pressed",o===b));draw()}));
+
+const M=[["Abonnenten",2,500,"2 / 500"],["Wiedergabezeit lange Videos",0,3000,"0 / 3.000 Std."],["Shorts-Aufrufe (90 Tage)",299,3000000,"299 / 3 Mio."]];
+document.getElementById("mon").innerHTML=M.map(([l,v,m,t])=>`<div class="bar"><span>${l}</span><div class="tr"><i style="width:${Math.max(0.4,v/m*100)}%"></i></div><b>${t}</b></div>`).join("");
+const T=[["1 Jahr am Schwarzen Loch (Short)",1121],["Das Hotel, das nie voll ist (Short)",730],["Das Hotel, das niemals ausgebucht ist (Video)",329]];
+document.getElementById("top").innerHTML=T.map(([l,v])=>`<div class="bar"><span>${l}</span><div class="tr"><i style="width:${v/T[0][1]*100}%;background:var(--t)"></i></div><b>${v.toLocaleString("de-CH")}</b></div>`).join("");
+
+const S=[["me","Montag","Skript","Wochenbericht, Thema, Skript, Titel und Short-Ideen als Dokument."],["you","Mo–Di","Aufnehmen","Skript mit ElevenLabs einsprechen, MP3 im Haupt-Chat schicken."],["me","gleich danach","Bauen","Video, Thumbnail, zwei Shorts, Untertitel, Texte und Kapitel."],["you","1 Minute","Hochladen","Dateien ins vidIQ-Upload-Fenster ziehen."],["you","1 Wort","Freigeben","Entwürfe ansehen und „ja“ sagen."],["me","automatisch","Einplanen","YouTube, Instagram und TikTok, dazu Erinnerungen."]];
+document.getElementById("steps").innerHTML=S.map(([w,t,h,p])=>`<div class="step"><span class="who ${w}">${w==="me"?"Claude":"Du"} · ${t}</span><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+const V=[["1","Du reist gerade durch die Zeit","live","Online seit 4.12. · A/B-Test mit neuen Thumbnails empfohlen"],["2","Hilberts Hotel","live","Online · bestes langes Video"],["3","Leben wir in einer Simulation?","live","Online seit 15.12."],["4","Schwarzes Loch","plan","22.12. · Short 23.12."],["5","Fermi-Paradoxon","plan","29.12. · Short 30.12."],["6","Mond verschwindet","plan","5.1. · Short 6.1."],["7","Ziegenproblem","plan","12.1. · Shorts 13.1. und 16.1."]];
+document.getElementById("vids").innerHTML=V.map(([n,t,s,p])=>`<div class="v ${s}"><div class="n">Folge ${n}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
+
+const P=[["Warum ist der Himmel blau?","stärkstes Suchinteresse (~6.900/Monat)","h"],["Geburtstagsparadoxon","Mathe-Paradox, ideal als Short","h"],["Schrödingers Katze","Klassiker, viel gesucht","h"],["0,999… = 1","provoziert Kommentare","h"],["Wann stirbt die Sonne?","grosse Frage, gute Bilder","m"],["Loch durch die Erde","Gedankenexperiment, gut als Short","m"],["Unendliche-Affen-Theorem","passt zum Kanalnamen","m"],["Zenons Paradoxon","Unendlichkeit, Mathe","m"]];
+document.getElementById("topics").innerHTML=P.map(([t,d,q])=>`<div class="topic"><div><b>${t}</b><small>${d}</small></div><span class="fit ${q}">${q==="h"?"Top":"Gut"}</span></div>`).join("");
+
+const L=[["Langes Video",["Thumbnail gesetzt","Untertitel (.srt) hochgeladen","Kommentar angepinnt","Endbildschirm gesetzt","Kategorie Bildung, nicht für Kinder"]],["Shorts",["„Verknüpftes Video“ gesetzt","Titel mit #shorts","In der ersten Stunde Kommentare beantwortet"]],["Instagram & TikTok",["Reel in die Story geteilt","Story ins passende Highlight","TikTok öffentlich, nicht im Posteingang","Kommentare beantwortet"]]];
+let st={};try{st=JSON.parse(localStorage.getItem("uf-check")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("uf-check",JSON.stringify(st))}catch(e){}};
+const cls=document.getElementById("cls");
+const drawC=()=>{cls.innerHTML=L.map(([h,items],i)=>`<div class="cl"><h3>${h}</h3>${items.map((t,j)=>{const id=`c${i}-${j}`;return `<label for="${id}"><input type="checkbox" id="${id}" ${st[id]?"checked":""}><span>${t}</span></label>`}).join("")}</div>`).join("")};
+drawC();
+cls.addEventListener("change",e=>{st[e.target.id]=e.target.checked;save()});
+document.getElementById("reset").addEventListener("click",()=>{st={};save();drawC()});
+}
+</script>
+</body>
+</html>
