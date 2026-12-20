@@ -238,7 +238,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 <div class="lk tt"><h3>TikTok</h3><p>UnendlichFragen</p><p>Täglich 19:00 über vidIQ, öffentlich, mit KI-Label. Nach 19:00 prüfen, ob das Video nicht im Posteingang hängt.</p></div>
 </div>
 </div></section>
-<footer>Kanal-Zentrale UnendlichFragen · Stand 16. Dezember 2026 · wird bei neuen Uploads aktualisiert</footer>
+<footer>Kanal-Zentrale UnendlichFragen · Stand 20. Dezember 2026 · wird bei neuen Uploads aktualisiert</footer>
 
 <script>
 {
@@ -254,11 +254,23 @@ const C=[
 ["2026-12-16T19:00","tt","1 Jahr am Schwarzen Loch",""],
 ["2026-12-17T17:00","yt","Short: Simulation 2","https://www.youtube.com/watch?v=ViHqZJxdrvY"],
 ["2026-12-17T18:00","ig","Reel: Simulation",""],
-["2026-12-17T19:00","tt","Simulation",""],
+["2026-12-20T13:10","tt","Simulation (nachgeholt)","https://www.tiktok.com/@unendlich.fragen/video/7721371074214006055"],
 ["2026-12-18T18:00","ig","Reel: Ziegenproblem 1",""],
 ["2026-12-18T19:00","tt","Ziegenproblem 1",""],
 ["2026-12-19T18:00","ig","Reel: Ziegenproblem 2",""],
 ["2026-12-19T19:00","tt","Ziegenproblem 2",""],
+["2026-12-22T18:00","ig","Reel: Was passiert, wenn du in ein Schwarzes Loch fällst?",""],
+["2026-12-22T19:00","tt","Was passiert, wenn du in ein Schwarzes Loch fällst?",""],
+["2026-12-25T18:00","ig","Reel: Das erste Foto eines Schwarzen Lochs",""],
+["2026-12-25T19:00","tt","Das erste Foto eines Schwarzen Lochs",""],
+["2026-12-29T18:00","ig","Reel: Wo sind eigentlich alle Aliens?",""],
+["2026-12-29T19:00","tt","Wo sind eigentlich alle Aliens?",""],
+["2027-01-01T18:00","ig","Reel: Wir haben Aliens geschrieben",""],
+["2027-01-01T19:00","tt","Wir haben Aliens geschrieben",""],
+["2027-01-05T18:00","ig","Reel: Der Mond haut ab",""],
+["2027-01-05T19:00","tt","Der Mond haut ab",""],
+["2027-01-08T18:00","ig","Reel: Was, wenn der Mond heute Nacht verschwindet?",""],
+["2027-01-08T19:00","tt","Was, wenn der Mond heute Nacht verschwindet?",""],
 ["2026-12-22T16:00","yt","Video: Was passiert, wenn du in ein Schwarzes Loch fällst?",""],
 ["2026-12-23T17:00","yt","Short: Schwarzes Loch",""],
 ["2026-12-29T16:00","yt","Video: Wo sind alle Außerirdischen? (Fermi)",""],
@@ -268,7 +280,7 @@ const C=[
 ["2027-01-12T16:00","yt","Video: Das Ziegenproblem","https://www.youtube.com/watch?v=wd1sUuuAeDw"],
 ["2027-01-13T17:00","yt","Short: Bleiben oder wechseln?","https://www.youtube.com/watch?v=of4Eh39r4hA"],
 ["2027-01-16T17:00","yt","Short: 10.000 Leute sagten „falsch“","https://www.youtube.com/watch?v=j_5PFm4VVY4"]
-].map(([d,p,t,u])=>({d:new Date(d),p,t,u}));
+].map(([d,p,t,u])=>({d:new Date(d),p,t,u})).sort((a,b)=>a.d-b.d);
 const PN={yt:"YouTube",ig:"Instagram",tt:"TikTok"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=new Date();
